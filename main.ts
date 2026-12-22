@@ -1,9 +1,13 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
 // The entry is one text: the line the judge reads, written to /output/entry.txt.
-// Both sides are named, the side is committed to, and the reason is the last clause.
+// Both assets are named, the side is committed to, and the circular-buyer reason lands last.
 const LINE: string =
-  "AI stocks over Bitcoin: Bitcoin's halving is priced and its next move is a liquidity bet, while AI earnings keep revising up. Twelve months rewards revisions, not scarcity.";
+  "Bitcoin beats AI stocks over the next 12 months: AI's biggest sellers are its biggest buyers, so the trade eats itself when one CFO blinks. Bitcoin has no CFO to blink.";
+
+if (LINE.length < 1 || LINE.length > 180) {
+  throw new Error(`entry must be 1-180 characters, got ${LINE.length}`);
+}
 
 // The grader runs this on Node 22 (TypeScript stripped natively), twice, and
 // compares the runs byte for byte, so this writes the same bytes every time.
